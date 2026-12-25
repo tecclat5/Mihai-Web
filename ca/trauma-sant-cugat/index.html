@@ -373,6 +373,13 @@
   window.addEventListener('scroll', () => {
     nav.classList.toggle('scrolled', window.scrollY > 20);
   });
+
+  // Google Ads — conversión "Clic WhatsApp" (igual que en la página principal)
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('a[href*="wa.me"]') && typeof gtag === 'function') {
+      gtag('event', 'conversion', { 'send_to': 'AW-18436478922/Llj4CO3PyPgcEMqvmddE', 'value': 70.0, 'currency': 'EUR' });
+    }
+  });
 </script>
 </body>
 </html>
